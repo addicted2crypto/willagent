@@ -297,7 +297,7 @@ export class AgentOrchestratorService {
 
  CLUSTER ANALYSIS (find related wallets):
    <address>                    → Analyze wallet, find alts
-   cluster vroshi55              → Analyze known wallet by name
+   cluster whale1                → Analyze known wallet by name
    0x... tag as "whale1"        → Analyze + save with tag
 
  WALLET TRACKING:
@@ -308,9 +308,9 @@ export class AgentOrchestratorService {
    view <name>                  → Show cluster by name
 
  EXAMPLES:
-   0x168e8d263634ef25ef84a643d231ae39ceb75909 tag vroshi55
-   cluster hashcash
-   view vroshi55
+   0x... tag whale1
+   cluster whale1
+   view whale1
    list
 
 ═══════════════════════════════════════════════════════

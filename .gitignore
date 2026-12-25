@@ -7,3 +7,14 @@ coverage/
 *.log
 logs/
 .DS_Store
+
+# Every .env variant, but keep the template
+.env.*
+!.env.example
+
+# Private data: wallet lists, exports, notes
+data/*
+!data/*.example.*
+*.csv
+*.db
+*.sqlite

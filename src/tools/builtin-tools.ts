@@ -7,8 +7,8 @@ import { ToolDefinition, ToolResult } from '../common/interfaces/agent.types';
 const execAsync = promisify(exec);
 
 // ── Shell Command Tool ───────────────────────────────────────
-// Executes shell commands in a sandboxed context.
-// In production, this should run inside a Docker container.
+// Runs shell commands directly on the host. This is NOT a sandbox, and the blocklist
+// below is easy to get around. Off unless ENABLE_SHELL_TOOL=true in .env.
 
 @Injectable()
 export class ShellTool implements ToolExecutor, OnModuleInit {
@@ -16,7 +16,7 @@ export class ShellTool implements ToolExecutor, OnModuleInit {
     name: 'shell_exec',
     description:
       'Execute a shell command. Use for file operations, system info, ' +
-      'running scripts, or any CLI task. Commands run in an isolated sandbox.',
+      'running scripts, or any CLI task. Commands run directly on the host.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -31,7 +31,7 @@ export class ShellTool implements ToolExecutor, OnModuleInit {
       },
       required: ['command'],
     },
-    sandboxed: true,
+    sandboxed: false,
     timeout: 30000,
     tags: ['system', 'shell', 'files'],
   };
@@ -45,6 +45,7 @@ export class ShellTool implements ToolExecutor, OnModuleInit {
   constructor(private readonly registry: ToolRegistryService) {}
 
   onModuleInit() {
+    if (process.env.ENABLE_SHELL_TOOL !== 'true') return;
     this.registry.register(this);
   }
 
@@ -69,7 +70,7 @@ export class ShellTool implements ToolExecutor, OnModuleInit {
         timeout: 25000,
         maxBuffer: 1024 * 1024, // 1MB
         env: {
-          ...process.env,
+          // Never pass process.env here: it holds the API keys.
           PATH: '/usr/local/bin:/usr/bin:/bin',
           HOME: '/tmp/agent-workspace',
         },
