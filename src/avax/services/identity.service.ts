@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { loadPrivateWallets } from '../../common/private-wallets';
 import { ConfigService } from '@nestjs/config';
 
 /**
@@ -83,13 +84,8 @@ export class IdentityService {
     'https://ethereum.publicnode.com',
   ];
 
-  // Known wallet -> Twitter handle mappings (add more as you find them)
-  // Format: address -> handle (without the @)
-  private readonly KNOWN_TWITTER: Map<string, string> = new Map([
-    // Tommy Mag - Avalanche community figure, $DORITO CTO
-    ['0x95894a9d5b5c2e8c9c5e0e9c7c9c5c9c5c9c5ac6', 'onecalledthomas'],
-    // Add more wallet-to-twitter mappings as you discover them
-  ]);
+  // Known wallet -> Twitter handle, loaded from the git-ignored private file
+  private readonly KNOWN_TWITTER = new Map(Object.entries(loadPrivateWallets().twitter));
 
   constructor(private readonly config: ConfigService) {}
 

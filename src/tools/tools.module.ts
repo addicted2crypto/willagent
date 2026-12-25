@@ -7,7 +7,7 @@ import { ShellTool, WebFetchTool, JsonTransformTool } from '../tools/builtin-too
   imports: [EventEmitterModule.forRoot()],
   providers: [
     ToolRegistryService,
-    ShellTool,
+    ShellTool, // registers itself only when ENABLE_SHELL_TOOL=true
     WebFetchTool,
     JsonTransformTool,
   ],

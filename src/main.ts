@@ -42,7 +42,9 @@ async function bootstrap() {
   SwaggerModule.setup('docs', app, document);
 
   const port = process.env.PORT ?? 3100;
-  await app.listen(port);
+  // Local only by default: the API has no login. Docker sets HOST=0.0.0.0 inside the container.
+  const host = process.env.HOST ?? '127.0.0.1';
+  await app.listen(port, host);
 
   logger.log(`WillAgent running on http://localhost:${port}`);
   logger.log(`Swagger docs at http://localhost:${port}/docs`);

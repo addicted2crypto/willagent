@@ -135,6 +135,9 @@ export class MyTool implements ToolExecutor, OnModuleInit {
 ## Security
 
 - Secrets in `.env` only — never committed
+- Your wallet tags go in `data/private-wallets.json`, which git ignores. Copy `data/private-wallets.example.json` to start
+- The API has no login, so it listens on this computer only. Set `HOST` to change that, and add a login first
+- The shell tool is off. `ENABLE_SHELL_TOOL=true` lets the AI run commands directly on your computer, without a sandbox
 - Redis auth supported
 - All tool executions are audit-logged
 - Designed for self-hosted, air-gapped deployments

@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { loadPrivateWallets } from '../common/private-wallets';
 
 /**
  * CommandParserService - Intent-Based Parser
@@ -20,12 +21,8 @@ export interface ParsedCommand {
   raw: string;
 }
 
-// Known wallet aliases (grows as we tag)
-const KNOWN_WALLETS: Record<string, string> = {
-  'hashcash': '0x074afbac79ab82bd11b69037b8241dc5d292bce6',
-  'vroshi55': '0x168e8d263634ef25ef84a643d231ae39ceb75909',
-  'vroshi': '0x168e8d263634ef25ef84a643d231ae39ceb75909',
-};
+// Wallet aliases: loaded from the git-ignored private file, and grows as we tag
+const KNOWN_WALLETS: Record<string, string> = loadPrivateWallets().aliases;
 
 @Injectable()
 export class CommandParserService {
